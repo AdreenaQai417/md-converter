@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD Converter — Konversi File ke Markdown</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="grain"></div>
+    
+    <header class="header">
+        <div class="logo">
+            <span class="logo-mark">▦</span>
+            <span class="logo-text">md<em>converter</em></span>
+        </div>
+        <nav class="nav">
+            <a href="#about">tentang</a>
+            <a href="#formats">format</a>
+            <a href="https://github.com" target="_blank">github</a>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <h1 class="hero-title">
+                Konversi apa saja<br>
+                menjadi <em>Markdown.</em>
+            </h1>
+            <p class="hero-subtitle">
+                Drag, drop, dan dapatkan file <code>.md</code> bersih dalam hitungan detik.
+                Dokumen kantor, PDF, spreadsheet — semuanya.
+            </p>
+        </section>
+
+        <section class="converter">
+            <div id="dropzone" class="dropzone">
+                <input type="file" id="fileInput" accept=".docx,.doc,.pptx,.ppt,.xlsx,.xls,.pdf,.html,.htm,.txt,.csv,.json,.xml" hidden>
+                <div class="dropzone-content">
+                    <div class="dropzone-icon">↓</div>
+                    <p class="dropzone-text">
+                        <strong>Tarik file ke sini</strong><br>
+                        atau <button type="button" id="browseBtn" class="browse-btn">pilih dari komputer</button>
+                    </p>
+                    <p class="dropzone-hint">docx · pptx · xlsx · pdf · html · txt · csv · json · xml</p>
+                </div>
+            </div>
+
+            <div id="status" class="status hidden">
+                <div class="status-spinner"></div>
+                <p id="statusText">Mengkonversi...</p>
+            </div>
+
+            <div id="result" class="result hidden">
+                <div class="result-header">
+                    <div class="result-info">
+                        <h3 id="resultFilename">file.md</h3>
+                        <span id="resultMeta">0 karakter</span>
+                    </div>
+                    <div class="result-actions">
+                        <button id="copyBtn" class="btn btn-secondary">
+                            <span class="btn-icon">⎘</span> Salin
+                        </button>
+                        <button id="downloadBtn" class="btn btn-primary">
+                            <span class="btn-icon">↓</span> Unduh
+                        </button>
+                        <button id="resetBtn" class="btn btn-ghost">
+                            <span class="btn-icon">×</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="result-tabs">
+                    <button class="tab active" data-tab="preview">Preview</button>
+                    <button class="tab" data-tab="raw">Raw Markdown</button>
+                </div>
+                <div class="result-body">
+                    <div id="previewPane" class="pane active"></div>
+                    <pre id="rawPane" class="pane"><code></code></pre>
+                </div>
+            </div>
+
+            <div id="error" class="error hidden">
+                <span class="error-icon">!</span>
+                <p id="errorText"></p>
+            </div>
+        </section>
+
+        <section id="formats" class="formats">
+            <h2 class="section-title">Format yang didukung</h2>
+            <div class="format-grid">
+                <div class="format-card">
+                    <div class="format-ext">.docx</div>
+                    <div class="format-name">Microsoft Word</div>
+                </div>
+                <div class="format-card">
+                    <div class="format-ext">.pptx</div>
+                    <div class="format-name">PowerPoint</div>
+                </div>
+                <div class="format-card">
+                    <div class="format-ext">.xlsx</div>
+                    <div class="format-name">Excel</div>
+                </div>
+                <div class="format-card">
+                    <div class="format-ext">.pdf</div>
+                    <div class="format-name">PDF Document</div>
+                </div>
+                <div class="format-card">
+                    <div class="format-ext">.html</div>
+                    <div class="format-name">HTML</div>
+                </div>
+                <div class="format-card">
+                    <div class="format-ext">.csv</div>
+                    <div class="format-name">CSV Spreadsheet</div>
+                </div>
+                <div class="format-card">
+                    <div class="format-ext">.json</div>
+                    <div class="format-name">JSON Data</div>
+                </div>
+                <div class="format-card">
+                    <div class="format-ext">.txt</div>
+                    <div class="format-name">Plain Text</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <h2 class="section-title">Cara kerja</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">01</div>
+                    <h3>Upload</h3>
+                    <p>Tarik file Anda ke area drop atau pilih dari komputer.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">02</div>
+                    <h3>Konversi</h3>
+                    <p>Backend kami memproses file menggunakan MarkItDown dari Microsoft.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">03</div>
+                    <h3>Unduh</h3>
+                    <p>Dapatkan file .md bersih siap pakai untuk dokumentasi atau publikasi.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Dibangun dengan FastAPI + MarkItDown · <span class="dot">●</span> · Tahun 2026</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
